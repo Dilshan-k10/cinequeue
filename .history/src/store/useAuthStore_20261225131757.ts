@@ -1,0 +1,13 @@
+import { create } from 'zustand'
+import type { AuthSession, LoginCredentials, AuthToken } from '../types/auth'
+import { isTokenValid, login } from '../services/authService'
+import { useToastStore } from './useToastStore'
+
+const AUTH_STORAGE_KEY = 'cinequeue-auth';
+
+function readStoredSession(): AuthSession | null { 
+    try {
+        const stored = window.sessionStorage.getItem(AUTH_STORAGE_KEY);
+        if (!stored) retu
+    }
+}

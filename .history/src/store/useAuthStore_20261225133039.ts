@@ -1,0 +1,63 @@
+import { create } from 'zustand'
+import type { AuthSession, LoginCredentials, AuthToken, User } from '../types/auth'
+import { isTokenValid, login } from '../services/authService'
+import { useToastStore } from './useToastStore'
+
+const AUTH_STORAGE_KEY = 'cinequeue-auth';
+
+function readStoredSession(): AuthSession | null { 
+    try {
+        const stored = window.sessionStorage.getItem(AUTH_STORAGE_KEY);
+        if (!stored) return null;
+        const parsed = JSON.parse(stored) as AuthSession;
+        if (!isTokenValid(parsed.token)) {
+            window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
+            return null;
+        }
+        return parsed;
+    } catch {
+        window.sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        return null;
+    }
+}
+
+interface AuthState{
+    user: User | null;
+    token: AuthToken | null;
+    isAuthenticated: boolean;
+    isLoading: boolean;
+    error: string | null;
+    hydrateAuth: () => void;
+    checkSession: () => void;
+    login: (credentials: LoginCredentials) => Promise<void>;
+    logout: () => void;
+    clearError: () => void;
+}
+
+export const useAuthStore = create<AuthState>((set, get) => ({
+    user: null,
+    token: null,
+    isAuthenticated: false,
+    isLoading: false,
+    error: null,
+
+    hydrateAuth: () => { 
+        const session = readStoredSession();
+        if (session) {
+            set({
+                user: session.user,
+                token: session.token,
+                isAuthenticated: true,
+                error: null,
+            });
+        }
+    }
+
+    checkSession: () => { 
+        const { token, isAuthenticated } = get();
+        
+    }
+
+
+
+}));
