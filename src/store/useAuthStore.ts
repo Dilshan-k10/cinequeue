@@ -28,7 +28,7 @@ interface AuthState{
     isLoading: boolean;
     error: string | null;
     hydrateAuth: () => void;
-    checkSession: () => void;
+    checkSession: () => boolean;
     login: (credentials: LoginCredentials) => Promise<boolean>;
     logout: () => void;
     clearError: () => void;

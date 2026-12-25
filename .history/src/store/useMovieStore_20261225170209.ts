@@ -1,0 +1,54 @@
+import { create } from 'zustand';
+import type { Movie, MovieFormData, WatchStatus } from '../types/movie';
+import { fetchMoviesRequest, createMovieRequest, updateMovieRequest, deleteMovieRequest } from '../services/movieService';
+import { useToastStore } from './useToastStore';
+
+interface MovieState{
+    movies: Movie[];
+    isLoading: boolean;
+    isSubmitting: boolean;
+    hasLoaded: boolean;
+    error: string | null;
+    fetchMovies: () => Promise<void>;
+    createMovie: (formData: MovieFormData) => Promise<Movie | null>;
+    updateMovie: (id: string, formData: MovieFormData) => Promise<Movie | null>;
+    updateMovieStatus: (id: string, status: WatchStatus) => Promise<void>;
+    deleteMovie: (id: string) => Promise<boolean>;
+    clearError: () => void;
+}
+
+export const useMovieStore = create<MovieState>((set, get) => ({
+    movies: [],
+    isLoading: false,
+    isSubmitting: false,
+    hasLoaded: false,
+    error: null,
+
+    fetchMovies: async () => { 
+        set({ isLoading: true, error: null });
+        try {
+            const movies = await fetchMoviesRequest();
+            set({ movies, isLoading: false, hasLoaded: true, error: null });
+
+        } catch (err) {
+            const message = err instanceof Error ? err.message : 'Unable to load movies.';
+            set({ isLoading: false, error: message });
+        }
+    },
+
+    createMovie: async (formData) => { 
+        set({ isSubmitting: true, error: null });
+        try {
+            const created = await createMovieRequest(formData);
+            set((state) => ({
+                movies: [created, ...state.movies],
+                isSubmitting: false,
+    
+            }));
+            
+        } catch (err) { 
+
+        }
+    }
+}));
+

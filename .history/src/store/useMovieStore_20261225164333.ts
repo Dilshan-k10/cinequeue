@@ -1,0 +1,14 @@
+import { create } from 'zustand';
+import type { Movie, MovieFormData, WatchStatus } from '../types/movie';
+import { fetchMovies, createMovie, updateMovie, deleteMovie } from '../services/movieService';
+import { useToastStore } from './useToastStore';
+
+interface MovieState{
+    movies: Movie[];
+    isLoading: boolean;
+    isSubmitting: boolean;
+    hasLoaded: boolean;
+    error: string | null;
+    fetchMovies: () => Promise<void>;
+    createMovie: (formData: MovieFormData) => Promise<void>;
+}

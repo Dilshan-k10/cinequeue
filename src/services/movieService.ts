@@ -28,7 +28,7 @@ export function pickFallbackPalette(title: string): string {
 }
 
 // using JSON - get all movies
-export async function fetchMovies(): Promise<Movie[]> {
+export async function fetchMoviesRequest(): Promise<Movie[]> {
     await delay(DELAY);
 
     const response = await fetch(MOVIES_DATA_URL, {
@@ -50,7 +50,7 @@ export async function fetchMovies(): Promise<Movie[]> {
 }
 
 // create new movie
-export async function createMovie(formData: MovieFormData): Promise<Movie> { 
+export async function createMovieRequest(formData: MovieFormData): Promise<Movie> { 
     await delay(DELAY);
 
     if (!formData.title.trim()) {
@@ -71,7 +71,7 @@ export async function createMovie(formData: MovieFormData): Promise<Movie> {
 
 
 // update existing movie
-export async function updateMovie(id: string, formData: MovieFormData): Promise<Movie> { 
+export async function updateMovieRequest(id: string, formData: MovieFormData): Promise<Movie> { 
     await delay(DELAY);
 
     if (!id) {
@@ -95,7 +95,7 @@ export async function updateMovie(id: string, formData: MovieFormData): Promise<
 }
 
 // delete movie
-export async function deleteMovie(id: string): Promise<string>{
+export async function deleteMovieRequest(id: string): Promise<string>{
     await delay(DELAY);
 
     if (!id) {
