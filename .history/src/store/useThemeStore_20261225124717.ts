@@ -1,0 +1,14 @@
+import { create } from 'zustand';
+
+
+export type Theme = 'light' | 'dark';
+
+const STORAGE_KEY = 'cinequeue-theme';
+
+function getInitialTheme(): Theme {
+    if (typeof window === 'undefined') return 'light'; // Default to light theme
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    if (savedTheme === 'light' || savedTheme === 'dark')
+        return savedTheme;
+    
+}
