@@ -1,0 +1,22 @@
+import type { AuthSession, LoginCredentials, AuthToken } from '../types/auth';
+
+export const DEMO_CREDENTIALS = {
+    email: 'viewer@cinequeue.app',
+    password: 'demo1234',
+} as const;
+
+const TOKEN_TTL = 60 * 60 * 1000; // 1 hour TTL
+
+function delay(ms: number): Promise<void> { 
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function generateToken(): AuthToken {
+    const randomValue = Math.random().toString(36).slice(2, 12);
+    return {
+        value: `cq_${Date.now().toString(36)}_${randomValue}`,
+        expiresAt: Date.now() + TOKEN_TTL,
+    };
+}
+
+

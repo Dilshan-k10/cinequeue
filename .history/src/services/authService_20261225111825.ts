@@ -1,0 +1,11 @@
+import type { AuthSession, LoginCredentials, AuthToken } from '../types/auth';
+
+export const DEMO_CREDENTIALS = {
+    email: 'viewer@cinequeue.app',
+    password: 'demo1234',
+} as const;
+
+const TOKEN_TTL = 60 * 60 * 1000; // 1 hour TTL
+
+function delay 
+

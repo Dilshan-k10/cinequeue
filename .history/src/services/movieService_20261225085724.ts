@@ -1,0 +1,14 @@
+import type { Movie, movieFormData } from '../types/movie';
+
+const BASE_URL = `${import.meta.env.BASE_URL}data/movies.json`;
+
+const SIMULATED_DELAY = 350; //delay
+
+const PALETTE_SWATCHES = [
+  '#7A1F1D',
+  '#1F4E5F',
+  '#2F5C75',
+  '#5C1E2B',
+  '#4E4B32',
+  '#3B4A62',
+];

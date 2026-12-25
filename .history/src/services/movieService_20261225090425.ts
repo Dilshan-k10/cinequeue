@@ -1,0 +1,34 @@
+import type { Movie, movieFormData } from '../types/movie';
+
+const BASE_URL = `${import.meta.env.BASE_URL}data/movies.json`;
+
+const SIMULATED_DELAY = 350; //delay
+
+const PALETTE_SWATCHES = [
+  '#7A1F1D',
+  '#1F4E5F',
+  '#2F5C75',
+  '#5C1E2B',
+  '#4E4B32',
+  '#3B4A62',
+];
+
+function delay(ms: number): Promise<void> { 
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function generateId(): string { 
+    return `mov-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+}
+
+export function pickFallbackPalette(title: string): string {
+  const index = title.trim().length % PALETTE_SWATCHES.length;
+  return PALETTE_SWATCHES[index];
+}
+
+// using JSON
+export async function fetchMovies(): Promise<Movie[]> {
+    
+
+}
