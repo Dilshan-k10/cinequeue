@@ -1,0 +1,29 @@
+import { lazy, Suspense, useEffect } from "react";
+import { HashRouter, Route, Routes } from "react-router-dom";
+import { MainLayout } from "./layouts/MainLayout";
+import { ProtectedRoute } from "./routes/ProtectedRoutes";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import { StateFeedback } from "./components/StateFeedback";
+import { HomePage } from "./pages/HomePage";
+import { useThemeStore } from "./store/useThemeStore";
+import { useAuthStore } from "./store/useAuthStore";
+import { useMovieStore } from "./store/useMovieStore";
+
+
+const MoviesPage = lazy(() =>
+  import('./pages/MoviesPage').then((m) => ({ default: m.MoviePage }))
+);
+
+const MovieDetailPage
+
+
+function App() {
+
+  return (
+    <>
+      
+    </>
+  )
+}
+
+export default App
