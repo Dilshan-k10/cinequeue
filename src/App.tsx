@@ -27,7 +27,7 @@ const LoginPage = lazy(() =>
 );
 
 const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+  import('./pages/NotFoundPage').then((m) => ({ default: m.PageNotFound }))
 );
 
 function RouteFallback() {
@@ -65,8 +65,8 @@ function App() {
               <Route path='/movies/:id' element={<MovieDetailPage />} />
               <Route path='/login' element={<LoginPage />} />
 
-              <Route path='/watchlist/add' element={<ProtectedRoute><MovieFormPage /></ProtectedRoute>} />
-              <Route path='/watchlist/edit/:id' element={<ProtectedRoute><MovieFormPage/></ProtectedRoute>} />
+              <Route path='/watchlist/add' element={<ProtectedRoute><MovieFormPage key='add'/></ProtectedRoute>} />
+              <Route path='/watchlist/edit/:id' element={<ProtectedRoute><MovieFormPage key='edit'/></ProtectedRoute>} />
               
               <Route path='*' element={<NotFoundPage />} />
 

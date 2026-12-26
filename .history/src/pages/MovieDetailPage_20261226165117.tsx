@@ -1,0 +1,15 @@
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useMovieStore } from "../store/useMovieStore";
+import { useAuthStore } from "../store/useAuthStore";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import { MoviePoster } from "../components/MoviePoster";
+import { ConfirmModal } from "../components/ConfirmModal";
+import { StateFeedback } from "../components/StateFeedback";
+import { WATCH_STATUS_LABELS } from "../types/movie";
+
+
+
+export function MovieDetailPage() {
+    
+}

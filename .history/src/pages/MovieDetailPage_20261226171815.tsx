@@ -1,0 +1,26 @@
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useMovieStore } from "../store/useMovieStore";
+import { useAuthStore } from "../store/useAuthStore";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import { MoviePoster } from "../components/MoviePoster";
+import { ConfirmModal } from "../components/ConfirmModal";
+import { StateFeedback } from "../components/StateFeedback";
+import { WATCH_STATUS_LABELS, type WatchStatus } from "../types/movie";
+
+const STATUS_ORDER: WatchStatus[] = ['want_to_watch', 'watching', 'watched'];
+
+export function MovieDetailPage() {
+
+    const { id } = useParams<{ id: string }>();
+    const navigate = useNavigate();
+
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+
+    const movies = useMovieStore((state) => state.movies);
+    const isLoading = use
+
+
+
+    
+}
