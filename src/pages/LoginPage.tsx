@@ -64,9 +64,9 @@ export function LoginPage() {
   return (
     <div className="py-6 sm:py-12 flex items-center justify-center">
       <div className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-12 border border-line bg-surface rounded-[3px] overflow-hidden">
-        <div className="md:col-span-5 bg-surface-subtle p-8 sm:p-10 flex flex-col justify-between gap-10 border-b md:border-b-0 md:border-r border-line">
+        <div className="md:col-span-5 bg-surface-subtle p-8 sm:p-10 flex flex-col justify-center gap-10 border-b md:border-b-0 md:border-r border-line">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            Client-Side Demo
+            Cinequeue Watchlist
           </p>
 
           <div className="flex flex-col items-center text-center gap-4 py-4">
@@ -78,10 +78,6 @@ export function LoginPage() {
             </p>
           </div>
 
-          <p className="font-mono text-[10px] text-muted leading-relaxed">
-            Simulated token auth stored in sessionStorage with a 1-hour expiry.
-            Do not enter real credentials.
-          </p>
         </div>
 
         <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
