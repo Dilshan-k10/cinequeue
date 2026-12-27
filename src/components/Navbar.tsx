@@ -37,9 +37,6 @@ export function Navbar() {
           >
             CINEQUEUE
           </Link>
-          <span className="hidden sm:inline font-mono text-[10px] tracking-widest uppercase text-muted border-l border-line pl-3">
-            VOL. 01
-          </span>
         </div>
 
         <nav

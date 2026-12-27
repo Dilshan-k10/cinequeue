@@ -25,8 +25,7 @@ export function HomePage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-7 flex flex-col items-start">
           <p className="font-mono text-[11px] uppercase tracking-widest text-muted mb-5">
-            CineQueue Archival Watchlist · {movies.length}{' '}
-            {movies.length === 1 ? 'Film' : 'Films'} Cataloged
+            CineQueue Watchlist
           </p>
 
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-tight text-ink mb-6">

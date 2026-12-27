@@ -59,18 +59,18 @@ function App() {
           <Suspense fallback={<RouteFallback />}>
             
             <Routes>
-              <Route element={<MainLayout />} />
-              <Route path='/' element={<HomePage />} />
-              <Route path='/movies' element={<MoviesPage />} />
-              <Route path='/movies/:id' element={<MovieDetailPage />} />
-              <Route path='/login' element={<LoginPage />} />
+              <Route element={<MainLayout />}>
+                <Route path='/' element={<HomePage />} />
+                <Route path='/movies' element={<MoviesPage />} />
+                <Route path='/movies/:id' element={<MovieDetailPage />} />
+                <Route path='/login' element={<LoginPage />} />
 
-              <Route path='/watchlist/add' element={<ProtectedRoute><MovieFormPage key='add'/></ProtectedRoute>} />
-              <Route path='/watchlist/edit/:id' element={<ProtectedRoute><MovieFormPage key='edit'/></ProtectedRoute>} />
+                <Route path='/watchlist/add' element={<ProtectedRoute><MovieFormPage key='add'/></ProtectedRoute>} />
+                <Route path='/watchlist/edit/:id' element={<ProtectedRoute><MovieFormPage key='edit'/></ProtectedRoute>} />
               
-              <Route path='*' element={<NotFoundPage />} />
+                <Route path='*' element={<NotFoundPage />} />
 
-
+              </Route>
             </Routes>
 
           </Suspense>

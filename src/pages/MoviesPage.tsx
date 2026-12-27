@@ -1,4 +1,3 @@
-import { Info } from "lucide-react";
 import { useMovieStore } from "../store/useMovieStore";
 import { useMovieFilters } from "../hooks/useMovieFilter";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -36,15 +35,6 @@ export function MoviePage() {
 
     return (
     <div className="flex flex-col gap-6">
-      <div
-        role="note"
-        className="flex items-center gap-2.5 border border-line bg-surface rounded-[3px] px-4 py-2.5 text-xs font-mono text-muted"
-      >
-        <Info className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
-        <span>
-          Changes are stored in client state and reset on page refresh.
-        </span>
-      </div>
 
       <div className="flex flex-col gap-4">
         <div className="flex items-baseline gap-3">
